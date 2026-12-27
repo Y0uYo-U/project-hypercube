@@ -15,7 +15,7 @@ If A, B and C agree, return their common value. Otherwise follow the arrows to t
 A certificate always fixes three bits. An optimal exact algorithm reads **3.25 bits on average**. Now replace each of the six bits by a separate copy of the game. Starting with one bit at height zero, the exact optima at height $h$ are
 
 $$
-\operatorname{sc}(G^h)=3^h, \qquad a(G^h)=(13/4)^h.
+\mathrm{sc}(G^h)=3^h, \qquad a(G^h)=(13/4)^h.
 $$
 
 Their ratio $(13/12)^h$ grows without bound. The lower bound permits switching between unfinished copies. This addresses the question at the end of §5.2 of [Köhler-Schindler and Steif, v1](https://arxiv.org/abs/2408.12995v1).
@@ -30,8 +30,8 @@ Here $D$ is the common width of the exhibited partition. The first two rows conc
 |---|---|
 | Expected query cost $\Omega(D^{1.14})$ by two constructions | [Explicit words](library/Hypercube/Words.lean) · [Shared addresses](library/Hypercube/Exponent.lean) |
 | Expected query cost $\Omega(D^{1.155})$ | [Seven-bit construction](library/Hypercube/SevenPower.lean) |
-| Partition cost versus local witnesses, $\operatorname{sc}/\ell\ge(196/195)^h$ | [Local sets](library/Hypercube/LocalSet.lean) |
-| A separate family with $\ell\le4$ and unbounded $\operatorname{sc}$ | [Dilution](library/Hypercube/DiluteGap.lean) |
+| Partition cost versus local witnesses, $\mathrm{sc}/\ell\ge(196/195)^h$ | [Local sets](library/Hypercube/LocalSet.lean) |
+| A separate family with $\ell\le4$ and unbounded $\mathrm{sc}$ | [Dilution](library/Hypercube/DiluteGap.lean) |
 | Conjecture 8.1 fails. In Question 8.1 the three-bit all-equal example has exact threshold $k=3$ among positive mask lengths | [Counterexample](library/Hypercube/Counter.lean) · [Threshold](library/Hypercube/SmallMasks.lean) |
 | Questions 7.3–7.4 in the two-stage model. Both maxima are $2p-1$ for $1/2<p<1$ | [Preview prices](library/Hypercube/Extremum.lean) |
 

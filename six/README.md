@@ -7,10 +7,10 @@
 Write $G^0$ for one input bit. Replace the six inputs of $G$ by disjoint copies of $G^{h-1}$ to obtain $G^h$. On independent fair bits, for every natural number $h$,
 
 $$
-\operatorname{sc}(G^h)=3^h,\qquad a(G^h)=(13/4)^h.
+\mathrm{sc}(G^h)=3^h,\qquad a(G^h)=(13/4)^h.
 $$
 
-Here $\operatorname{sc}$ minimizes **mean** codimension among all monochromatic subcube partitions. The exact decision tree cost $a$ minimizes the mean number of bit queries. Both minima are attained. The ratio is $(13/12)^h$. The same Lean theorem gives, for every finite deterministic Boolean tree on these inputs,
+Here $\mathrm{sc}$ minimizes **mean** codimension among all monochromatic subcube partitions. The exact decision tree cost $a$ minimizes the mean number of bit queries. Both minima are attained. The ratio is $(13/12)^h$. The same Lean theorem gives, for every finite deterministic Boolean tree on these inputs,
 
 $$
 \mathbb E T\ \ge\ (13/4)^h(1-2\Pr[\text{error}]).

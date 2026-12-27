@@ -17,7 +17,7 @@
 接着，把每一枚硬币换成一局独立的同类游戏。从第零层的一枚硬币出发，第 $h$ 层的最小平均划分宽度和最优精确查询成本分别为
 
 $$
-\operatorname{sc}(G^h)=3^h, \qquad a(G^h)=(13/4)^h.
+\mathrm{sc}(G^h)=3^h, \qquad a(G^h)=(13/4)^h.
 $$
 
 两者之比 $(13/12)^h$ 可以超过任意给定的倍数。即使允许算法在没有完成的子游戏之间自由切换，结论仍然成立。这对应 [Köhler-Schindler 和 Steif 预印本 v1](https://arxiv.org/abs/2408.12995v1) 第 5.2 节末的问题。
@@ -32,8 +32,8 @@ $D$ 表示所给划分的共同宽度。前两行针对独立公平输入上的�
 |---|---|
 | 两种构造均达到期望查询下界 $\Omega(D^{1.14})$ | [显式逐字构造](library/Hypercube/Words.lean) · [共享地址](library/Hypercube/Exponent.lean) |
 | 期望查询下界 $\Omega(D^{1.155})$ | [七位构造](library/Hypercube/SevenPower.lean) |
-| 平均划分成本与局部见证成本之比 $\operatorname{sc}/\ell\ge(196/195)^h$ | [局部集](library/Hypercube/LocalSet.lean) |
-| 另一个函数族上，$\ell\le4$ 而 $\operatorname{sc}$ 无界 | [稀释构造](library/Hypercube/DiluteGap.lean) |
+| 平均划分成本与局部见证成本之比 $\mathrm{sc}/\ell\ge(196/195)^h$ | [局部集](library/Hypercube/LocalSet.lean) |
+| 另一个函数族上，$\ell\le4$ 而 $\mathrm{sc}$ 无界 | [稀释构造](library/Hypercube/DiluteGap.lean) |
 | 猜想 8.1 有反例。问题 8.1 中三位全等函数的最小正掩码阈值为 $k=3$ | [反例](library/Hypercube/Counter.lean) · [阈值](library/Hypercube/SmallMasks.lean) |
 | 问题 7.3、7.4 的两级预览模型中，$1/2<p<1$ 时两个最大值均为 $2p-1$ | [临界费率](library/Hypercube/Extremum.lean) |
 
