@@ -1,0 +1,6 @@
+PASS locator n=4, d=3, a=7/2, net=0, log_d(a)=1.1403139956, 108 moves
+PASS locator n=6, d=4, a=9/2, net=0, log_d(a)=1.0849625007, 1458 moves
+PASS emit width 2, 625 restrictions, 500 one-word moves
+PASS emit width 3, 6561 restrictions, 2916 one-word moves
+PASS h=1 all 256 inputs, balance and every compatible completion
+PASS 84 seeded stability trials h=0..6, integer exponent comparison

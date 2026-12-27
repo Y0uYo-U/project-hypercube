@@ -1,0 +1,8 @@
+t=1, L=2, exact=9/2, given selector=7/2, raw-bit DP 189 states
+t=2, L=4, exact=101/8, given selector=93/8, raw-bit DP 12285 states
+PASS weighted DP t=1..16, 87648 states, exact prediction schedules in all cases
+control t=2, L=3, saving of an optimal tree over selector-first: 0
+control t=3, L=7, saving of an optimal tree over selector-first: 0
+control t=4, L=15, saving of an optimal tree over selector-first: 0
+control t=5, L=31, saving of an optimal tree over selector-first: 0
+control t=6, L=63, saving of an optimal tree over selector-first: 0

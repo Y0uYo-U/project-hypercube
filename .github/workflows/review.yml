@@ -1,0 +1,53 @@
+name: Reproduce on Linux
+"on":
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [six, library, computations]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        if: matrix.part != 'computations'
+        run: |
+          set -euo pipefail
+          cmp six/lean-toolchain library/lean-toolchain
+          archive="$RUNNER_TEMP/elan.tar.gz"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$archive"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $archive" | sha256sum -c -
+          tar xzf "$archive" -C "$RUNNER_TEMP" elan-init
+          export ELAN_HOME="$RUNNER_TEMP/hypercube-elan"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          toolchain="$(cat six/lean-toolchain)"
+          "$ELAN_HOME/bin/elan" toolchain install "$toolchain"
+          bin="$(cd six && dirname "$("$ELAN_HOME/bin/elan" which lean)")"
+          "$bin/lean" --version
+          "$bin/lake" --version
+          echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
+          echo "$bin" >> "$GITHUB_PATH"
+      - name: Verify single file
+        if: matrix.part == 'six'
+        working-directory: six
+        run: |
+          python3 -IBS -X utf8 VERIFY.py
+          python3 -IBS -X utf8 REVIEW.py --work "$RUNNER_TEMP/six-review"
+      - name: Rebuild library
+        if: matrix.part == 'library'
+        working-directory: library
+        run: |
+          python3 -IBS -X utf8 VERIFY.py
+          python3 -IBS -X utf8 REBUILD.py --work "$RUNNER_TEMP/library-review"
+      - name: Compare finite computations
+        if: matrix.part == 'computations'
+        working-directory: library
+        run: |
+          python3 -IBS -X utf8 VERIFY.py
+          python3 -IBS -X utf8 RUN.py --c --cc cc --evidence "$RUNNER_TEMP/finite-review"

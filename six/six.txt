@@ -1,0 +1,8 @@
+PASS 64 inputs. Balance, 8 cells, minimum certificate 3, width 3.
+PASS exact dynamic optimum and explicit upper tree: 13/4
+PASS analytic residual, independent DP, 729 faces and 1458 splits.
+Two queries, absolute child means and number of splits:
+  ('0', '1/2') 36
+  ('1/4', '1/4') 12
+  ('1/4', '3/4') 12
+PASS (13/4)^14 > 3^15.

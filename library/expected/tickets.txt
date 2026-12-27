@@ -1,0 +1,13 @@
+01ae0000 price=37/30 value=9/4 states=7776 curves=6480 k0<=13064391058
+067b0000 price=41/30 value=5/2 states=7776 curves=6480 k0<=15296881284
+06960000 price=41/30 value=5/2 states=7776 curves=6480 k0<=15296881284
+06b10000 price=41/30 value=5/2 states=7776 curves=6480 k0<=15296881284
+06f60000 price=37/30 value=9/4 states=7776 curves=6480 k0<=13064391058
+07f20000 price=37/30 value=9/4 states=7776 curves=6480 k0<=13064391058
+07fb0000 price=37/30 value=9/4 states=7776 curves=6480 k0<=13064391058
+179a0000 price=41/30 value=5/2 states=7776 curves=6480 k0<=15296881284
+1bed0000 price=41/30 value=5/2 states=7776 curves=6480 k0<=15296881284
+3cd70000 price=41/30 value=5/2 states=7776 curves=6480 k0<=15296881284
+ff290016 price=37/30 value=13/4 states=7776 curves=6480 k0<=38850202782
+ff060069 price=37/30 value=13/4 states=7776 curves=6480 k0<=38850202782
+PASS 12 exact games and all 77760 slope checks. Common sufficient k0 38850202782

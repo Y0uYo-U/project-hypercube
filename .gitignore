@@ -1,0 +1,8 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+lake-manifest.json
+.DS_Store
+Thumbs.db

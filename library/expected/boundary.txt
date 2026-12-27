@@ -1,0 +1,25 @@
+stable 01ae0000 a=9/4 R=5/2 B=37/30 pairs=28 minSlack=1/24
+border 066f0000 a=5/2 R=3 B=2 inflate=1HH** decision=10H** new=3 q=1/2
+stable 067b0000 a=5/2 R=3 B=41/30 pairs=43 minSlack=1/20
+border 06900000 a=5/2 R=3 B=2 inflate=1HH** decision=10H** new=3 q=1/2
+stable 06960000 a=5/2 R=3 B=41/30 pairs=40 minSlack=1/20
+stable 06b10000 a=5/2 R=3 B=41/30 pairs=34 minSlack=1/20
+border 06f00000 a=9/4 R=5/2 B=2 inflate=1HH** decision=11H** new=3 q=1/2
+stable 06f60000 a=9/4 R=5/2 B=37/30 pairs=25 minSlack=1/24
+stable 07f20000 a=9/4 R=5/2 B=37/30 pairs=19 minSlack=1/24
+stable 07fb0000 a=9/4 R=5/2 B=37/30 pairs=28 minSlack=1/24
+border 0ff60000 a=9/4 R=5/2 B=2 inflate=1HH** decision=10H** new=3 q=1/2
+border 169e0000 a=5/2 R=3 B=2 inflate=1**HH decision=1**1H new=1 q=1/2
+border 178e0000 a=5/2 R=3 B=2 inflate=1**HH decision=1**0H new=1 q=1/2
+stable 179a0000 a=5/2 R=3 B=41/30 pairs=25 minSlack=1/20
+border 1be40000 a=5/2 R=3 B=2 inflate=1H**H decision=10**H new=2 q=1/2
+stable 1bed0000 a=5/2 R=3 B=41/30 pairs=34 minSlack=1/20
+stable 3cd70000 a=5/2 R=3 B=41/30 pairs=40 minSlack=1/20
+border 6ff90000 a=5/2 R=3 B=2 inflate=1HH** decision=10H** new=3 q=1/2
+stable ff290016 a=13/4 R=7/2 B=37/30 pairs=127 minSlack=1/24
+stable ff060069 a=13/4 R=7/2 B=37/30 pairs=133 minSlack=1/24
+PASS unfinished cases {'stable': 12, 'border': 8} {'stable': 65280, 'border': 11520}
+PASS all 5-bit classes: yes 615365 no 761
+PASS all 5-bit tables:  yes 4292050776 no 2916520
+PASS six-bit root sole reachable state at c. V(1/5)=121/32, V(1/6)=1451/384.
+PASS six-bit example 0fff00000b198d52, c=R=121/32, abandon=241/64, q=1/4 at *110**, one-look=121/32

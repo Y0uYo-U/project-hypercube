@@ -1,0 +1,5 @@
+ones=[1, 7, 8] sc=23/8 ell=11/4 optimal excess=46/21 max degree=130/21
+ones=[0, 1, 7, 8] sc=11/4 ell=21/8 optimal excess=41/19 max degree=115/19
+PASS 65536 functions, 222 disjoint orbits, 2 gap orbits
+ones=[1, 5, 6, 9] sc=11/4 ell=21/8 optimal excess=41/19 max degree=3911/589
+PASS independent rational bounds for KSS Example 2.5 and both orbits

@@ -1,0 +1,798 @@
+Hypercube.Matching.locate (t : Hypercube.Tree Matching.I4 (Option ℕ)) (ht : Matching.Correct t) :
+  7 * Matching.success t ≤ 2 * cost t
+'Hypercube.Matching.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.table (a b c d e f : Option Bool) : Six.Test (Six.six a b c d e f)
+'Hypercube.Six.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Certificate.compose {I J : Type} [Fintype I] [DecidableEq I] [DecidableEq J] {a b : ℚ} {f : Cube I → Bool}
+  {g : Cube J → Bool} (A : Certificate f a) (B : Certificate g b) : Certificate (comp f g) (a * b)
+'Hypercube.Certificate.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Cuts.compose {I J : Type} [DecidableEq I] [DecidableEq J] {D E : ℕ} {f : Cube I → Bool} {g : Cube J → Bool}
+  (A : Cuts f D) (B : Cuts g E) : Cuts (comp f g) (D * E)
+'Hypercube.Cuts.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.build_family (h : ℕ) (hp : 0 < h) : ∃ f, Nonempty (Cuts f (3 ^ h)) ∧ Nonempty (Certificate f ((4 / 13) ^ h))
+'Hypercube.build_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.uniform_cube (h : ℕ) (hp : 0 < h) :
+  ∃ f,
+    Hypercube.Balanced f ∧
+      Nonempty (Partition f (3 ^ h)) ∧
+        (∀ (t : Hypercube.Tree (Fin (6 ^ h)) Bool), (13 / 4) ^ h * (1 - 2 * err f t) ≤ cost t) ∧
+          ∀ (r : RandomTree (Fin (6 ^ h))), (13 / 4) ^ h * (1 - 2 * r.err f) ≤ r.cost
+'Hypercube.uniform_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.polynomial_separation (h : ℕ) (hp : 0 < h) :
+  ∃ f,
+    Hypercube.Balanced f ∧
+      Nonempty (Partition f (3 ^ h)) ∧
+        ∀ (r : RandomTree (Fin (6 ^ h))), r.err f ≤ 1 / 3 → 3 ^ (15 * h) ≤ (3 * r.cost) ^ 14
+'Hypercube.polynomial_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.asymptotic_separation (K : ℚ) :
+  ∃ N D f,
+    0 < D ∧
+      Hypercube.Balanced f ∧
+        Nonempty (Partition f D) ∧
+          ∀ (t : Hypercube.Tree (Fin N) Bool), (∀ (x : Cube (Fin N)), t.eval x = f x) → K * ↑D < cost t
+'Hypercube.asymptotic_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Locator.lower {I : Type} [Fintype I] [DecidableEq I] {D : ℕ} {a : ℚ} {f : Cube I → Bool} {P : Cuts f D}
+  (L : Locator P a) (t : Hypercube.Tree I (Option (Face I)))
+  (ok : ∀ (x : Cube I) (c : Face I), t.eval x = some c → P.cell x = c) :
+  (avg fun x => if (t.eval x).isSome = true then 1 else 0) ≤ a * cost t
+'Hypercube.Locator.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Locator.compose {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {D E : ℕ} {a b : ℚ}
+  {f : Cube I → Bool} {g : Cube J → Bool} {P : Cuts f D} (L : Locator P a) (Q : Cuts g E) (B : Certificate g b) :
+  Locator (P.compose Q) (a * b)
+'Hypercube.Locator.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.verify {I : Type} [Fintype I] [DecidableEq I] {D : ℕ} {f : Cube I → Bool} {P : Cuts f D} {a : ℚ}
+  (L : Locator P a) (r : Face I) (S : Finset (Face I)) : massOf P S r ≤ L.p r + 2 * a * ↑S.card
+'Hypercube.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Addresses.certificate {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {D b : ℕ} {a : ℚ}
+  {f : Cube I → Bool} {P : Cuts f D} (A : Addresses P J b a) (L : Locator P a) : Certificate A.output a
+'Hypercube.Addresses.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.cell_count {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {D : ℕ} (P : Partition f D) :
+  P.cells.card = 2 ^ D
+'Hypercube.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Sparse.exists_dense {C : Type} [Fintype C] [DecidableEq C] {M K L d b : ℕ} (hc : Fintype.card C ≤ 2 ^ d)
+  (hk : 2 * (d + b + 1) ≤ K * b) (hm : 2 ^ K * L ≤ M) (hp : 0 < M) (hb : b ≤ M) :
+  ∃ B, (∀ (c : C), (B c).card = b) ∧ ∀ (Q : Finset (Fin M)), Q.card ≤ L → b * {c | B c ⊆ Q}.card ≤ 2 * Q.card
+'Hypercube.Sparse.exists_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.dense_scheme {I : Type} [Fintype I] [DecidableEq I] {M L K b d : ℕ} {a : ℚ} {f : Cube I → Bool} (P : Cuts f d)
+  (hk : 2 * (d + b + 1) ≤ K * b) (hm : 2 ^ K * L ≤ M) (hp : 0 < M) (hb : b ≤ M) (hw : 4 ≤ b) (ha : 1 ≤ a * ↑L)
+  (hr : 0 ≤ a) : ∃ A, ∀ (Q : Finset (Fin M)), Q.card ≤ L → b * (A.listOf Q).card ≤ 2 * Q.card
+'Hypercube.dense_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.M.admits {F : ℕ} (hf : 2 ^ 400000 ≤ F) (h : ℕ) {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool}
+  (P : Cuts f (M.d h)) :
+  ∃ A, ∀ (Q : Finset (Fin (M.data F h))), Q.card ≤ M.limit h → M.b h * (A.listOf Q).card ≤ 2 * Q.card
+'Hypercube.M.admits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.M.locate_level {F : ℕ} (hf : 2 ^ 400000 ≤ F) (h : ℕ) : ∃ f P, Nonempty (Locator P (M.rate h))
+'Hypercube.M.locate_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.M.boolean_level {F : ℕ} (hf : 2 ^ 400000 ≤ F) (h : ℕ) :
+  ∃ f, Nonempty (Cuts f (M.D h)) ∧ Nonempty (Certificate f (M.rate h))
+'Hypercube.M.boolean_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.M.uniform_hard (h : ℕ) :
+  ∃ f,
+    Hypercube.Balanced f ∧
+      Nonempty (Partition f (M.D h)) ∧
+        (∀ (t : Hypercube.Tree (Fin (M.N (2 ^ 400000) h)) Bool), M.price h * (1 - 2 * err f t) ≤ cost t) ∧
+          ∀ (r : RandomTree (Fin (M.N (2 ^ 400000) h))), M.price h * (1 - 2 * r.err f) ≤ r.cost
+'Hypercube.M.uniform_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.M.dimension (F h : ℕ) : M.N F h ≤ (1 + F) * M.D h ^ 2
+'Hypercube.M.dimension' depends on axioms: [propext, Quot.sound]
+Hypercube.M.exponent_114 (h : ℕ) :
+  ∃ n w f,
+    M.base * 3 ^ h ≤ w ∧
+      n ≤ (1 + 2 ^ 400000) * w ^ 2 ∧
+        Hypercube.Balanced f ∧
+          Nonempty (Partition f w) ∧
+            (∀ (t : Hypercube.Tree (Fin n) Bool),
+                err f t ≤ 1 / 3 → (↑w / (2 * ↑M.base)) ^ 57 ≤ (3 * cost t / ↑M.base) ^ 50) ∧
+              ∀ (r : RandomTree (Fin n)), r.err f ≤ 1 / 3 → (↑w / (2 * ↑M.base)) ^ 57 ≤ (3 * r.cost / ↑M.base) ^ 50
+'Hypercube.M.exponent_114' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Flow.compose {I J X Y Z : Type} [Fintype I] [DecidableEq I] [DecidableEq J] [Fintype X] [Nonempty X]
+  [Fintype Y] [Nonempty Y] [Fintype Z] {a b : ℚ} {f : (I → Y) → Z} {g : (J → X) → Y} (A : Flow I Y Z f a)
+  (B : Flow J X Y g b) : Flow (I × J) X Z (compW f g) (a * b)
+'Hypercube.Flow.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ReadWord.certificate {I J Y : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Fintype Y]
+  [Nonempty J] {g : (I → Cube J) → Y} {a : ℚ} (B : Flow I (Cube J) Y g a) (π : Y → Bool)
+  (hπ : (avg fun y => sign (π y)) = 0) : Certificate (ReadWord.function g π) a
+'Hypercube.ReadWord.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Word.gate_reveal {k : ℕ} (r : Matching.I4 → Option (Word.W (k + 1))) (i : Matching.I4) (hi : r i = none) :
+  ∃ q, Reveal (Word.emit k r) (fun z => Word.emit k (Function.update r i (some z))) q
+'Hypercube.Word.gate_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Word.flow (k : ℕ) : Flow Matching.I4 (Word.W (k + 1)) (Word.W k) (Word.gate k) (2 / 7)
+'Hypercube.Word.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Word.build (h k : ℕ) : Word.Layer (Word.W (k + h)) (Word.W k) (4 ^ h) (3 ^ h) ((2 / 7) ^ h)
+'Hypercube.Word.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Word.family (h : ℕ) : ∃ f, Nonempty (Cuts f ((h + 1) * 3 ^ h)) ∧ Nonempty (Certificate f ((2 / 7) ^ h))
+'Hypercube.Word.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Word.explicit_hard (h : ℕ) :
+  ∃ f,
+    Hypercube.Balanced f ∧
+      Nonempty (Partition f ((h + 1) * 3 ^ h)) ∧
+        (∀ (t : Hypercube.Tree (Fin ((h + 1) * 4 ^ h)) Bool), (7 / 2) ^ h * (1 - 2 * err f t) ≤ cost t) ∧
+          ∀ (r : RandomTree (Fin ((h + 1) * 4 ^ h))), (7 / 2) ^ h * (1 - 2 * r.err f) ≤ r.cost
+'Hypercube.Word.explicit_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Word.explicit_114 (h : ℕ) :
+  ∃ n w f,
+    w = (h + 1) * 3 ^ h ∧
+      n = (h + 1) * 4 ^ h ∧
+        n ≤ w ^ 2 ∧
+          Hypercube.Balanced f ∧
+            Nonempty (Partition f w) ∧
+              (∀ (t : Hypercube.Tree (Fin n) Bool), err f t ≤ 1 / 3 → (↑w / 4000) ^ 57 ≤ (3 * cost t) ^ 50) ∧
+                ∀ (r : RandomTree (Fin n)), r.err f ≤ 1 / 3 → (↑w / 4000) ^ 57 ≤ (3 * r.cost) ^ 50
+'Hypercube.Word.explicit_114' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.sc_exact {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {d : ℕ} (P : Cuts f d)
+  (h : MinWidth f d) : IsSC f ↑d
+'Hypercube.sc_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.MinWidth.compose {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {f : Cube I → Bool}
+  {g : Cube J → Bool} {d e : ℕ} (hf : MinWidth f d) (hg : MinWidth g e) : MinWidth (comp f g) (d * e)
+'Hypercube.MinWidth.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.cost_plug {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (t : Hypercube.Tree I Bool)
+  (u : Hypercube.Tree J Bool) (hf : (avg fun y => sign (u.eval y)) = 0) (ht : t.once) :
+  cost (t.plug u) = t.expLen * cost u
+'Hypercube.cost_plug' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.cost_once {I : Type} [Fintype I] [DecidableEq I] (t : Hypercube.Tree I Bool) (ht : t.once) : cost t = t.expLen
+'Hypercube.cost_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.tight : Tight Six.gate (13 / 4) 3
+'Hypercube.Six.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Sharp.powered {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {v : ℚ} (T : Sharp f v)
+  (ho : T.tree.once) (h : ℕ) : Sharp (power f h) (v ^ h)
+'Hypercube.Sharp.powered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.exact_powers (h : ℕ) :
+  Hypercube.Balanced (power Six.gate h) ∧
+    Nonempty (Partition (power Six.gate h) (3 ^ h)) ∧
+      MinWidth (power Six.gate h) (3 ^ h) ∧
+        IsSC (power Six.gate h) ↑(3 ^ h) ∧
+          IsA (power Six.gate h) ((13 / 4) ^ h) ∧
+            ∀ (t : Hypercube.Tree (Fin (Fintype.card Six.I ^ h)) Bool),
+              (13 / 4) ^ h * (1 - 2 * err (power Six.gate h) t) ≤ cost t
+'Hypercube.Six.exact_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.ratio (K : ℚ) : ∃ n f a sc, Hypercube.Balanced f ∧ IsA f a ∧ IsSC f sc ∧ 0 < sc ∧ K * sc < a
+'Hypercube.Six.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Profile.powers {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {g : Cube I → Bool}
+  {c : ℚ} (P : Profile g c) (h : P.Enough (Fintype.card J)) (t : ℕ) :
+  IsA (power (masked g) t) ((c + ↑(Fintype.card J)) ^ t) ∧
+    ∀ (u : Hypercube.Tree (Fin (Fintype.card (I ⊕ J) ^ t)) Bool),
+      (c + ↑(Fintype.card J)) ^ t * (1 - 2 * err (power (masked g) t) u) ≤ cost u
+'Hypercube.Profile.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Switch.factors (k : ℕ) : IsA Switch.either (3 / 2) ∧ IsA (Switch.H k) (5 / 2 + ↑k)
+'Hypercube.Switch.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Switch.counterexample (k : ℕ) (hk : 1 ≤ k) :
+  IsA Switch.either (3 / 2) ∧
+    IsA (Switch.H k) (5 / 2 + ↑k) ∧
+      (∃ t, t.eval = comp Switch.either (Switch.H k) ∧ cost t = 3 / 2 * (5 / 2 + ↑k) - 1 / 8) ∧
+        ¬IsA (comp Switch.either (Switch.H k)) (3 / 2 * (5 / 2 + ↑k))
+'Hypercube.Switch.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Switch.no_threshold : ¬∃ k₀, ∀ k ≥ k₀, IsA (comp Switch.either (Switch.H k)) (3 / 2 * (5 / 2 + ↑k))
+'Hypercube.Switch.no_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Equal.all_depths (k : ℕ) (hk : 3 ≤ k) (h : ℕ) :
+  IsA (Equal.H k) (↑k + 5 / 2) ∧
+    IsA (power (Equal.H k) h) ((↑k + 5 / 2) ^ h) ∧
+      ∀ (u : Hypercube.Tree (Fin (Fintype.card (Fin 3 ⊕ Fin k) ^ h)) Bool),
+        (↑k + 5 / 2) ^ h * (1 - 2 * err (power (Equal.H k) h) u) ≤ cost u
+'Hypercube.Equal.all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Equal.strict (k : ℕ) (hk : 0 < k) (hsmall : k < 3) :
+  IsA (Equal.H k) (5 / 2 + ↑k) ∧
+    (Equal.fast k).eval = comp (Equal.H k) (Equal.H k) ∧ cost (Equal.fast k) < (5 / 2 + ↑k) ^ 2
+'Hypercube.Equal.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Equal.threshold (k : ℕ) (hp : 1 ≤ k) : (∀ (h : ℕ), IsA (power (Equal.H k) h) ((↑k + 5 / 2) ^ h)) ↔ 3 ≤ k
+'Hypercube.Equal.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.address_sign {J : Type} [DecidableEq J] (S : Finset J) (x : Cube J) :
+  sign (addressParity S x) = (-1) ^ (S.card + 1) * sign (parity S x)
+'Hypercube.address_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.address_zero {J : Type} [Fintype J] [DecidableEq J] (S : Finset J) (r : Face J) (hn : ¬S ⊆ fixed r) :
+  (condAvg r fun y => sign (addressParity S y)) = 0
+'Hypercube.address_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.integrate_bound.{u_1} {I : Type} [Fintype I] [DecidableEq I] {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {f : Cube I → Bool} {v : ℚ}
+  (h : ∀ (t : Hypercube.Tree I Bool), v * (1 - 2 * err f t) ≤ cost t) (t : Ω → Hypercube.Tree I Bool)
+  (he : MeasureTheory.Integrable (fun w => ↑(err f (t w))) μ)
+  (ht : MeasureTheory.Integrable (fun w => ↑(cost (t w))) μ) :
+  ↑v * (1 - 2 * ∫ (w : Ω), ↑(err f (t w)) ∂μ) ≤ ∫ (w : Ω), ↑(cost (t w)) ∂μ
+'Hypercube.integrate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.mix_guess {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {v : ℚ} (hf : Hypercube.Balanced f)
+  (ha : IsA f v) {ε : ℝ} (he : 0 ≤ ε) (hh : ε ≤ 1 / 2) : attained f ε (↑v * (1 - 2 * ε))
+'Hypercube.mix_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.M.seeds (h : ℕ) : ∃ f, Hypercube.Balanced f ∧ Nonempty (Partition f (M.D h)) ∧ avgCoins f (M.price h)
+'Hypercube.M.seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Word.seeds (h : ℕ) :
+  ∃ f, Hypercube.Balanced f ∧ Nonempty (Partition f ((h + 1) * 3 ^ h)) ∧ avgCoins f ((7 / 2) ^ h)
+'Hypercube.Word.seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.random_curve (h : ℕ) : sharpCoins (power Six.gate h) ((13 / 4) ^ h)
+'Hypercube.Six.random_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Equal.random_curve (k : ℕ) (hk : 3 ≤ k) (h : ℕ) : sharpCoins (power (Equal.H k) h) ((↑k + 5 / 2) ^ h)
+'Hypercube.Equal.random_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Optimum.attained {I : Type} [Fintype I] [DecidableEq I] (f : Cube I → Bool) : IsA f (Optimum.value f blank)
+'Hypercube.Optimum.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Optimum.bellman {I : Type} [Fintype I] [DecidableEq I] (f : Cube I → Bool) (r : Face I) (i : I)
+  (hi : r i = none) :
+  Optimum.value f r ≤
+    1 + (Optimum.value f (Function.update r i (some false)) + Optimum.value f (Function.update r i (some true))) / 2
+'Hypercube.Optimum.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Preview.one_step {I : Type} [Fintype I] [DecidableEq I] (f : Cube I → Bool) (v : I → ℝ) (i : I) {u t : ℝ}
+  (hv : ∀ (j : I), |v j| ≤ 1) (hu : |v i| ≤ u) (ht : (1 - t) * -u + t * u = v i) :
+  Preview.remaining f v + Preview.spent v ≤
+    (1 - t) * (Preview.remaining f (Function.update v i (-u)) + Preview.spent (Function.update v i (-u))) +
+      t * (Preview.remaining f (Function.update v i u) + Preview.spent (Function.update v i u))
+'Hypercube.Preview.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Preview.bound {I : Type} [Fintype I] [DecidableEq I] {S : ℝ → Prop} {C : ℝ → ℝ} (f : Cube I → Bool)
+  (h : Preview.dominates S C) : Preview.noGain f S C
+'Hypercube.Preview.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Preview.is_minimum {I : Type} [Fintype I] [DecidableEq I] {S : ℝ → Prop} {C : ℝ → ℝ} (f : Cube I → Bool)
+  (h0 : C 0 = 0) (h1 : C 1 = 1) (hs : S 1) (h : Preview.noGain f S C) :
+  Preview.free f S C ↑(Optimum.value f blank) ∧ Preview.noGain f S C
+'Hypercube.Preview.is_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Preview.or_cost {S : ℝ → Prop} {C : ℝ → ℝ} (h0 : C 0 = 0) (h1 : C 1 = 1) (ha : S 1) {u : ℝ} (hu : 0 < u)
+  (hv : u < 1) (hs : S u) : Preview.free Switch.either S C (3 / 2 + (C u - u) / 4)
+'Hypercube.Preview.or_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Preview.universal {u : ℝ} (hu : 0 < u) (hv : u < 1) (κ : ℝ) :
+  (∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (f : Cube I → Bool),
+      Preview.noGain f (Preview.two u) (Preview.fee κ)) ↔
+    u ≤ κ
+'Hypercube.Preview.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Preview.maxima {p : ℝ} (hp : 1 / 2 < p) (hq : p < 1) :
+  IsGreatest {z | ∃ I x x_1 f, Preview.symmetric f ∧ Preview.critical f p = z} (2 * p - 1) ∧
+    IsGreatest {z | ∃ I x x_1 f, Preview.critical f p = z} (2 * p - 1)
+'Hypercube.Preview.maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Preview.multi {C : ℝ → ℝ} (h0 : C 0 = 0) (h1 : C 1 = 1) :
+  (∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (f : Cube I → Bool), Preview.noGain f (fun x => True) C) ↔
+    ∀ (u : ℝ), 0 ≤ u → u ≤ 1 → u ≤ C u
+'Hypercube.Preview.multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.clean_optimum {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {a : ℚ} (h : IsA f a) :
+  ∃ t, t.once ∧ t.eval = f ∧ cost t = a
+'Hypercube.clean_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.exact_data {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {a : ℚ} (h : IsA f a) :
+  Nonempty (ExactData f a)
+'Hypercube.exact_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Sharp.any_outer {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {f : Cube I → Bool}
+  {g : Cube J → Bool} {a b : ℚ} (B : Sharp g b) (hf : IsA f a) : IsA (comp f g) (a * b)
+'Hypercube.Sharp.any_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.any_outer {I : Type} [Fintype I] [DecidableEq I] (f : Cube I → Bool) :
+  IsA (comp f Six.gate) (Optimum.value f blank * (13 / 4))
+'Hypercube.Six.any_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Equal.any_outer {I : Type} [Fintype I] [DecidableEq I] (k : ℕ) (hk : 3 ≤ k) (f : Cube I → Bool) :
+  IsA (comp f (Equal.H k)) (Optimum.value f blank * (↑k + 5 / 2))
+'Hypercube.Equal.any_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Abstain.sufficient {J : Type} [Fintype J] [DecidableEq J] {g : Cube J → Bool} {c : ℚ} (ha : IsA g c)
+  (hc : 0 < c) (h : Abstain.fairPrice g c) (k : ℕ) (hk : ↑(Fintype.card (Cube J)) * c ≤ 2 * (c + ↑k)) :
+  Nonempty (Sharp (masked g) (c + ↑k))
+'Hypercube.Abstain.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Abstain.all_outer {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {g : Cube J → Bool}
+  {c : ℚ} (ha : IsA g c) (hc : 0 < c) (h : Abstain.fairPrice g c) (k : ℕ)
+  (hk : ↑(Fintype.card (Cube J)) * c ≤ 2 * (c + ↑k)) (f : Cube I → Bool) :
+  IsA (comp f (masked g)) (Optimum.value f blank * (c + ↑k))
+'Hypercube.Abstain.all_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Disjoin.exact_cost (I : Type) [Fintype I] [DecidableEq I] :
+  IsA Disjoin.disj (2 * (1 - Disjoin.zeroProb (Fintype.card I)))
+'Hypercube.Disjoin.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Abstain.schedule_correct {J K L : Type} [Fintype K] (t : Abstain.Try J) (v : Hypercube.Tree J Bool)
+  (u : Hypercube.Tree L Bool) (ht : Abstain.ok v.eval blank t) (x : Cube ((J ⊕ K) ⊕ L)) :
+  (Abstain.schedule K t v u).eval x = (masked v.eval (x ∘ Sum.inl) || u.eval (x ∘ Sum.inr))
+'Hypercube.Abstain.schedule_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Abstain.schedule_cost {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] (K : Type)
+  [Fintype K] [DecidableEq K] [Nonempty K] (t : Abstain.Try J) (v : Hypercube.Tree J Bool) (u : Hypercube.Tree L Bool) :
+  cost (Abstain.schedule K t v u) ≤
+    cost t + (cost u + Disjoin.failure u.eval * ↑(Fintype.card K)) +
+        (↑(Fintype.card K) + cost u / 2 - cost u - Disjoin.failure u.eval * ↑(Fintype.card K)) * Abstain.rate t +
+      Disjoin.failure u.eval * cost v
+'Hypercube.Abstain.schedule_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Abstain.witness {J : Type} [Fintype J] [DecidableEq J] (I K : Type) [Fintype I] [DecidableEq I] [Fintype K]
+  [DecidableEq K] [Nonempty K] (t : Abstain.Try J) (v : Hypercube.Tree J Bool) (ht : Abstain.ok v.eval blank t) :
+  ∃ T,
+    T.eval = comp Disjoin.disj (masked v.eval) ∧
+      cost T ≤
+        (2 - Disjoin.zeroProb (Fintype.card I)) * (cost v + ↑(Fintype.card K)) +
+          (cost t - (1 - Disjoin.zeroProb (Fintype.card I)) * (cost v * Abstain.rate t))
+'Hypercube.Abstain.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Abstain.exact_mask {J : Type} [Fintype J] [DecidableEq J] {g : Cube J → Bool} {c : ℚ} (ha : IsA g c) (k : ℕ) :
+  IsA (masked g) (c + ↑k)
+'Hypercube.Abstain.exact_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Abstain.obstruction {J : Type} [Fintype J] [DecidableEq J] {g : Cube J → Bool} {c : ℚ} (ha : IsA g c)
+  (h : ¬Abstain.fairPrice g c) :
+  ∃ n,
+    ∀ (k : ℕ),
+      1 ≤ k →
+        Optimum.value (comp Disjoin.disj (masked g)) blank <
+          Optimum.value Disjoin.disj blank * Optimum.value (masked g) blank
+'Hypercube.Abstain.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Abstain.criterion {J : Type} [Fintype J] [DecidableEq J] (g : Cube J → Bool) :
+  (Abstain.fairPrice g (Optimum.value g blank) ↔ Abstain.uniform g) ∧ (Abstain.uniform g ↔ Abstain.pointwise g)
+'Hypercube.Abstain.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Prediction.sharp_iff {J : Type} [Fintype J] [DecidableEq J] {g : Cube J → Bool} {c : ℚ} (ha : IsA g c)
+  (hc : 0 < c) : Nonempty (Sharp g c) ↔ Prediction.linear g c
+'Hypercube.Prediction.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Prediction.sufficient {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {g : Cube J → Bool}
+  {c : ℚ} (ha : IsA g c) (hc : 0 < c) (h : Prediction.linear g c) (f : Cube I → Bool) :
+  IsA (comp f g) (Optimum.value f blank * c)
+'Hypercube.Prediction.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Probe.pool_step {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (r : Face (I × J))
+  (l : I × J) (hl : r l = none) (W : ℚ → ℚ)
+  (h : Probe.pulse (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I)) W) :
+  2 * (W (Probe.prob r) - Probe.sunk r) ≤
+    2 + (W (Probe.prob (Function.update r l (some false))) - Probe.sunk (Function.update r l (some false))) +
+      (W (Probe.prob (Function.update r l (some true))) - Probe.sunk (Function.update r l (some true)))
+'Hypercube.Probe.pool_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Probe.price_leaf {L u a b z : ℚ} (h : Probe.Params L u) (ha : Probe.State u a) (hb : Probe.State u b)
+  (hz : Probe.State u z) (x : Option Bool) (v : Bool) (hs : Probe.same x a b z v) : Probe.price L u x a b z = 0
+'Hypercube.Probe.price_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Probe.residual_step {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  (h : Probe.Params (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I))) (r : Face (Probe.Args (I × J)))
+  (j : Probe.Args (I × J)) (hj : r j = none) :
+  2 * Probe.residual (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I)) r ≤
+    2 + Probe.residual (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I)) (Function.update r j (some false)) +
+      Probe.residual (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I)) (Function.update r j (some true))
+'Hypercube.Probe.residual_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Probe.tester_lower {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Nonempty J]
+  (h : Probe.Params (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I)))
+  (t : Hypercube.Tree (Probe.Args (I × J)) Bool) (ht : t.eval = Probe.tester) :
+  1 + Probe.base (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I)) ≤ cost t
+'Hypercube.Probe.tester_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.avg_push {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] [DecidableEq D] (g : Cube D → Bool)
+  (h : (avg fun x => sign (g x)) = 0) (f : Cube I → ℚ) : (avg fun x => f fun i => g (block x i)) = avg f
+'Hypercube.avg_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Probe.plan_correct {D I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  (t v : Hypercube.Tree D Bool) (W : Hypercube.Tree ((I × J) × D) Bool) (he : W.eval = comp Probe.pool v.eval) :
+  (Tree.mapCoord (⇑(Probe.align (I × J) D)) (Probe.plan t v W)).eval = comp Probe.tester v.eval
+'Hypercube.Probe.plan_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Probe.plan_cost {D P : Type} [Fintype D] [DecidableEq D] [Fintype P] [DecidableEq P] {u L : ℚ}
+  (t v : Hypercube.Tree D Bool) (W : Hypercube.Tree P Bool) (h : Probe.Params L u) (hw : Disjoin.failure W.eval = 1 - u)
+  (hc : cost W = Probe.one L u * cost v) :
+  cost (Probe.plan t v W) = cost t + cost v * (Probe.base L u + 2 * u * err v.eval t + 1 - u * u)
+'Hypercube.Probe.plan_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Probe.strategy {D : Type} [Fintype D] [DecidableEq D] {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
+  [DecidableEq J] [Nonempty J] (h : Probe.Params (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I)))
+  (t v : Hypercube.Tree D Bool) (hf : (avg fun y => sign (v.eval y)) = 0) :
+  have u := 1 - Disjoin.zeroProb (Fintype.card I);
+  ∃ T,
+    T.eval = comp Probe.tester v.eval ∧
+      cost T = cost t + cost v * (Probe.base (↑(Fintype.card J)) u + 2 * u * err v.eval t + 1 - u * u)
+'Hypercube.Probe.strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Probe.tester_exact {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Nonempty J]
+  (h : Probe.Params (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I))) :
+  IsA Probe.tester (1 + Probe.base (↑(Fintype.card J)) (1 - Disjoin.zeroProb (Fintype.card I)))
+'Hypercube.Probe.tester_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Prediction.balance {D : Type} [Fintype D] [DecidableEq D] {c : ℚ} {g : Cube D → Bool} (ha : IsA g c)
+  (hc : 0 < c)
+  (h : ∀ (d : Bool), IsA (comp (Prediction.biasTest d) g) (Optimum.value (Prediction.biasTest d) blank * c)) :
+  (avg fun x => sign (g x)) = 0
+'Hypercube.Prediction.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Prediction.margin (c τ ε : ℚ) (hc : 0 < c) (hε : 0 ≤ ε) (h : τ < c * (1 - 2 * ε)) :
+  ∃ n,
+    0 < n ∧
+      ∀ (v : ℚ),
+        have u := 1 - Disjoin.zeroProb n;
+        τ + c * (v + 2 * u * ε + 1 - u * u) < (1 + v) * c
+'Hypercube.Prediction.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Prediction.detects {D : Type} [Fintype D] [DecidableEq D] {c : ℚ} {g : Cube D → Bool} (ha : IsA g c)
+  (hc : 0 < c) (hf : (avg fun x => sign (g x)) = 0) (hp : ¬Prediction.linear g c) :
+  ∃ n, 0 < n ∧ Optimum.value (comp (Prediction.test n) g) blank < Optimum.value (Prediction.test n) blank * c
+'Hypercube.Prediction.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Prediction.criterion {D : Type} [Fintype D] [DecidableEq D] (g : Cube D → Bool) :
+  (Prediction.universal g (Optimum.value g blank) ↔ Prediction.linear g (Optimum.value g blank)) ∧
+    (Prediction.tests g (Optimum.value g blank) ↔ Prediction.universal g (Optimum.value g blank))
+'Hypercube.Prediction.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Prediction.curve {D : Type} [Fintype D] [DecidableEq D] {c : ℚ} {g : Cube D → Bool} (ha : IsA g c)
+  (hc : 0 < c) : Prediction.universal g c ↔ sharpCoins g c
+'Hypercube.Prediction.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.stable (x y : Cube Seven.I) (h : ∀ i ∈ Seven.keep x, x i = y i) : Seven.keep x = Seven.keep y
+'Hypercube.Seven.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.table (r : Face Seven.I) : Seven.checked r
+'Hypercube.Seven.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.start : Seven.p blank = 0
+'Hypercube.Seven.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.step : Step (2 / 11) Seven.p
+'Hypercube.Seven.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.done (r : Face Seven.I) (h : Seven.ready r) : 1 ≤ Seven.p r
+'Hypercube.Seven.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.mean : (avg fun x => ↑(Seven.keep x).card) = 35 / 8
+'Hypercube.Seven.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.VariableCut.size_compose {I J X Y Z : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  [Fintype X] [Nonempty X] {f : (I → Y) → Z} {g : (J → X) → Y} (A : VariableCut f) (B : VariableCut g) :
+  (A.compose B).size = (avg fun x => ↑(A.keep (g ∘ x)).card) * B.size
+'Hypercube.VariableCut.size_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.gate_reveal {k : ℕ} (r : Seven.I → Option (Word.W (k + 1))) (i : Seven.I) (hi : r i = none) :
+  ∃ q, Reveal (Seven.emit k r) (fun z => Seven.emit k (Function.update r i (some z))) q
+'Hypercube.Seven.gate_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.flow (k : ℕ) : Flow Seven.I (Word.W (k + 1)) (Word.W k) (Seven.gate k) (2 / 11)
+'Hypercube.Seven.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.forest (h k : ℕ) : Seven.Forest (Word.W (k + h)) (Word.W k) h
+'Hypercube.Seven.forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.family (h : ℕ) : ∃ f P, scCost P = Seven.average h ∧ Nonempty (Certificate f ((2 / 11) ^ h))
+'Hypercube.Seven.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.explicit_hard (h : ℕ) :
+  ∃ f P,
+    Hypercube.Balanced f ∧
+      scCost P = Seven.average h ∧
+        avgCoins f ((11 / 2) ^ h) ∧
+          ∀ (t : Hypercube.Tree (Fin (Seven.inputSize h)) Bool), (11 / 2) ^ h * (1 - 2 * err f t) ≤ cost t
+'Hypercube.Seven.explicit_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.comparison : (20001 / 20000 * (35 / 8)) ^ 231 ≤ (11 / 2) ^ 200
+'Hypercube.Seven.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.explicit_1155 (h : ℕ) :
+  ∃ f P,
+    Hypercube.Balanced f ∧
+      scCost P = (↑h + 1) * (35 / 8) ^ h ∧
+        avgCoins f ((11 / 2) ^ h) ∧
+          (∀ (t : Hypercube.Tree (Fin ((h + 1) * 7 ^ h)) Bool),
+              err f t ≤ 1 / 3 → (scCost P / 20000) ^ 231 ≤ (3 * cost t) ^ 200) ∧
+            ∀ (u : RandomTree (Fin ((h + 1) * 7 ^ h))), u.err f ≤ 1 / 3 → (scCost P / 20000) ^ 231 ≤ (3 * u.cost) ^ 200
+'Hypercube.Seven.explicit_1155' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.uniform_point {I J X Y : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Fintype X]
+  [Nonempty X] [Fintype Y] [DecidableEq Y] {f : (J → X) → Y} {A : VariableCut f} (H : UniformWord A) (q : ℚ)
+  (S : Finset I) (y : I → Y) :
+  (avg fun x => q ^ (joined S fun i => A.keep (x i)).card * if f ∘ x = y then 1 else 0) =
+    pgf A q ^ S.card / ↑(Fintype.card (I → Y))
+'Hypercube.uniform_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.pgf_compose {I J X Y : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Fintype X] [Nonempty X]
+  [Fintype Y] [DecidableEq Y] {Z : Type} {f : (I → Y) → Z} {g : (J → X) → Y} (A : VariableCut f) {B : VariableCut g}
+  (H : UniformWord B) (q : ℚ) : pgf (A.compose B) q = pgf A (pgf B q)
+'Hypercube.pgf_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.UniformWord.compose {I J X Y : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Fintype X]
+  [Nonempty X] [Fintype Y] [DecidableEq Y] {Z : Type} {f : (I → Y) → Z} {g : (J → X) → Y} [Fintype Z]
+  {A : VariableCut f} {B : VariableCut g} (hA : UniformWord A) (hB : UniformWord B) : UniformWord (A.compose B)
+'Hypercube.UniformWord.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.gate_law (k : ℕ) (q : ℚ) (F : Word.W k → ℚ) :
+  (avg fun x => q ^ ((Seven.cuts k).keep x).card * F (Seven.gate k x)) = Seven.branchPG q * avg F
+'Hypercube.Seven.gate_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.small_step {J X : Type} [Fintype J] [DecidableEq J] [Fintype X] [Nonempty X] {k : ℕ}
+  {g : (J → X) → Word.W (k + 1)} {A : VariableCut g} {j : ℕ} (H : UniformWord A) (h : Seven.Small A j) :
+  Seven.Small ((Seven.cuts k).compose A) (j + 1)
+'Hypercube.Seven.small_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.tail {J X Y : Type} [Fintype J] [DecidableEq J] [Fintype X] {f : (J → X) → Y} {A : VariableCut f}
+  {j : ℕ} (h : Seven.Small A j) (d : ℕ) : avg (Seven.overflow A j d) + 7 * Seven.budget (d + 1) ≤ Seven.budget d
+'Hypercube.Seven.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.StopAt.stable {I : Type} [DecidableEq I] (h g : I → Bool) (l : List I) (m : ℕ)
+  (ha : ∀ i ∈ StopAt.takeTo h l m, h i = g i) : StopAt.takeTo h l m = StopAt.takeTo g l m
+'Hypercube.StopAt.stable' depends on axioms: [propext, Quot.sound]
+Hypercube.Seven.trim (k : ℕ) (T : ℚ) : VariableCut (Seven.output T)
+'Hypercube.Seven.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.clip_total {k : ℕ} {T : ℚ} (ht : 0 ≤ T) (x : Seven.Tagged k) (h : ∀ (i : Seven.I), ↑(x i).2 ≤ 16 * T) :
+  ∑ i ∈ Seven.select T x, ↑(x i).2 ≤ 67 * T
+'Hypercube.Seven.clip_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.cap_step {J X : Type} [DecidableEq J] {k : ℕ} {b : (J → X) → Word.W (k + 1)} {B : VariableCut b}
+  {j d : ℕ} (h : Seven.limit B j (d + 1)) : Seven.limit (Seven.limited B j d) (j + 1) d
+'Hypercube.Seven.cap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.no_change {J X : Type} [DecidableEq J] {k : ℕ} {a b : (J → X) → Word.W (k + 1)} (A : VariableCut a)
+  (B : VariableCut b) (j d : ℕ) (x : Seven.I × J → X) (h : ∀ (i : Seven.I), Seven.good A B j (d + 1) (block x i)) :
+  Seven.tag (Seven.regular A) x = Seven.tag (Seven.limited B j d) x
+'Hypercube.Seven.no_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.spill_step {J X : Type} [Fintype J] [DecidableEq J] [Fintype X] [Nonempty X] {k : ℕ}
+  {a b : (J → X) → Word.W (k + 1)} (A : VariableCut a) (B : VariableCut b) (j d : ℕ)
+  (h : avg (Seven.loss A B j (d + 1)) ≤ Seven.budget (d + 1)) (hp : Seven.Small (Seven.regular A) (j + 1)) :
+  avg (Seven.loss (Seven.regular A) (Seven.limited B j d) (j + 1) d) ≤ Seven.budget d
+'Hypercube.Seven.spill_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.coupled (h k d : ℕ) : Seven.Coupling (Word.W (k + h)) (Word.W k) h d
+'Hypercube.Seven.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.VariableCut.pad {I : Type} [Fintype I] {g : Cube I → Bool} {D : ℕ} (B : VariableCut g)
+  (hd : D ≤ Fintype.card I) (h : ∀ (x : I → Bool), (B.keep x).card ≤ D) : Cuts g D
+'Hypercube.VariableCut.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Certificate.addBit {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {a : ℚ} (B : Certificate f a) :
+  Certificate (masked f) a
+'Hypercube.Certificate.addBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.D_bound (h d : ℕ) :
+  Seven.average h + 1 ≤ ↑(Seven.D h d) ∧ ↑(Seven.D h d) ≤ (Seven.scale d + 2) * Seven.average h
+'Hypercube.Seven.D_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.dimension (h d : ℕ) : Seven.N h ≤ Seven.D h d ^ 2
+'Hypercube.Seven.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.paired (h d : ℕ) :
+  ∃ f g,
+    Nonempty (Certificate f ((2 / 11) ^ h)) ∧
+      Hypercube.Balanced g ∧ Nonempty (Partition g (Seven.D h d)) ∧ gap f g ≤ Seven.budget d
+'Hypercube.Seven.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.integrate_affine {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {v c : ℚ}
+  (h : ∀ (t : Hypercube.Tree I Bool), v * (c - 2 * err f t) ≤ cost t) : coinBound f v c
+'Hypercube.integrate_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.hard (h d : ℕ) :
+  ∃ g,
+    Hypercube.Balanced g ∧
+      Nonempty (Partition g (Seven.D h d)) ∧
+        coinBound g ((11 / 2) ^ h) (1 - 2 * Seven.budget d) ∧
+          (∀ (t : Hypercube.Tree (Fin (Seven.N h)) Bool),
+              (11 / 2) ^ h * (1 - 2 * Seven.budget d - 2 * err g t) ≤ cost t) ∧
+            ∀ (r : RandomTree (Fin (Seven.N h))), (11 / 2) ^ h * (1 - 2 * Seven.budget d - 2 * r.err g) ≤ r.cost
+'Hypercube.Seven.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.width_exponent (h d : ℕ) : (↑(Seven.D h d) / Seven.factor d) ^ 231 ≤ ((11 / 2) ^ h) ^ 200
+'Hypercube.Seven.width_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.equal_1155 (h : ℕ) :
+  ∃ n w g,
+    h + 2 ≤ w ∧
+      n ≤ w ^ 2 ∧
+        Hypercube.Balanced g ∧
+          Nonempty (Partition g w) ∧
+            coinBound g ((11 / 2) ^ h) (5 / 6) ∧
+              (∀ (t : Hypercube.Tree (Fin n) Bool), err g t ≤ 1 / 3 → (↑w / 409640000) ^ 231 ≤ (6 * cost t) ^ 200) ∧
+                ∀ (r : RandomTree (Fin n)), r.err g ≤ 1 / 3 → (↑w / 409640000) ^ 231 ≤ (6 * r.cost) ^ 200
+'Hypercube.Seven.equal_1155' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Seven.all_errors (ε : ℝ) (hε : ε < 1 / 2) :
+  ∃ C L,
+    0 < C ∧
+      0 < L ∧
+        ∀ (h : ℕ),
+          ∃ w g,
+            h + 2 ≤ w ∧
+              (h + 1) * 7 ^ h + 1 ≤ w ^ 2 ∧
+                Hypercube.Balanced g ∧
+                  Nonempty (Partition g w) ∧
+                    ∀ {S : Type} [inst : MeasurableSpace S] (ν : MeasureTheory.Measure S)
+                      [MeasureTheory.IsProbabilityMeasure ν] (t : S → Hypercube.Tree (Fin ((h + 1) * 7 ^ h + 1)) Bool),
+                      MeasureTheory.Integrable (fun z => ↑(err g (t z))) ν →
+                        MeasureTheory.Integrable (fun z => ↑(cost (t z))) ν →
+                          ∫ (z : S), ↑(err g (t z)) ∂ν ≤ ε → (↑w / C) ^ 231 ≤ ((∫ (z : S), ↑(cost (t z)) ∂ν) / L) ^ 200
+'Hypercube.Seven.all_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Law.pi_map {X Y I : Type} [Fintype X] [Fintype Y] [Fintype I] [DecidableEq I] [DecidableEq Y] (P : I → Law X)
+  (Q : I → Law Y) (f : I → X → Y) (h : ∀ (i : I) (F : Y → ℚ), ((P i).E fun x => F (f i x)) = (Q i).E F)
+  (G : (I → Y) → ℚ) : ((Law.pi P).E fun x => G fun i => f i (x i)) = (Law.pi Q).E G
+'Hypercube.Law.pi_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Cover.slice_cost {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  {F : Cube (I × J) → Bool} (P : Cover F) : scCost P = ∑ i, avg fun x => scCost (P.slice x i)
+'Hypercube.Cover.slice_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Opposite.pull {I J Ω : Type} [Fintype I] [Fintype J] [DecidableEq J] [Fintype Ω] {f : Cube I → Bool}
+  {g : Cube J → Bool} {v : ℚ} (B : Opposite g v Ω) (P : Cover (comp f g)) (w : I → Ω) : VariableCut f
+'Hypercube.Opposite.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Opposite.compose {I J Ω : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Fintype Ω]
+  {f : Cube I → Bool} {g : Cube J → Bool} {v w : ℚ} (B : Opposite g v Ω) (h : SCLower f w) : SCLower (comp f g) (v * w)
+'Hypercube.Opposite.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Route.opposite {I D : Type} [Fintype I] [DecidableEq I] [Fintype D] {g : Cube I → Bool} {c v : ℚ}
+  (R : Route g c D) (hv : 0 ≤ v) (h : ∀ (P : Cover fun x => false), v * (R.charge P / c) ≤ scCost P) :
+  Opposite g v (Cube I × D)
+'Hypercube.Route.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.check_graph :
+  (∀ (a b c d i j k l : Bool),
+      LocalGap.edge (LocalGap.vec a b c d) (LocalGap.vec i j k l) ≠ 0 →
+        LocalGap.g (LocalGap.vec a b c d) ≠ LocalGap.g (LocalGap.vec i j k l)) ∧
+    (∀ (a b c d : Bool), LocalGap.deg (LocalGap.vec a b c d) ≤ 9) ∧
+      LocalGap.enumerate LocalGap.mark = 5 ∧ LocalGap.enumerate LocalGap.deg = 46
+'Hypercube.LocalGap.check_graph' depends on axioms: [propext]
+Hypercube.LocalGap.faces81 (a b c d : Option Bool) : LocalGap.check (LocalGap.vec a b c d)
+'Hypercube.LocalGap.faces81' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.cuts_bound {f : LocalGap.A → Bool} (P : Cover f) :
+  (avg fun x => ∑ y, LocalGap.W x y * exits (P.atInput x) y) ≤ scCost P
+'Hypercube.LocalGap.cuts_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.test_moment : avg LocalGap.moment ≤ 4096 / 4097
+'Hypercube.LocalGap.test_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.small_allowance {T : Type} [Fintype T] [DecidableEq T] (ht : Fintype.card T = LocalGap.replicas) :
+  avg LocalGap.allowance ≤ 1 / 1024
+'Hypercube.LocalGap.small_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.invariant {T M : Type} [Fintype T] [DecidableEq T] [Fintype M] [DecidableEq M] [Nonempty M]
+  (G : Cube (LocalGap.V T M) → ℚ) :
+  (avg fun u => ∑ a, LocalGap.weight u a * G (LocalGap.go u a)) = LocalGap.mass T * avg G
+'Hypercube.LocalGap.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.total_cost {T M : Type} [Fintype T] [DecidableEq T] [Fintype M] [DecidableEq M]
+  (P : Cover fun x => false) [Nonempty M] [Nonempty T] (hm : Fintype.card M = 7 * Fintype.card T)
+  (ht : Fintype.card T = LocalGap.replicas) : (LocalGap.route T M).charge P ≤ scCost P + 1 / 1024
+'Hypercube.LocalGap.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.witness {T M : Type} [Fintype T] [DecidableEq T] [Fintype M] [DecidableEq M] [Nonempty M]
+  [Nonempty T] (hm : Fintype.card M = 7 * Fintype.card T) (ht : Fintype.card T = LocalGap.replicas) :
+  Opposite (LocalGap.gate T M) (LocalGap.price T) (Cube (LocalGap.V T M) × LocalGap.Moves T M)
+'Hypercube.LocalGap.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Local.compose {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {f : Cube I → Bool}
+  {g : Cube J → Bool} (P : Local f) (Q : Local g) : Local (comp f g)
+'Hypercube.Local.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Local.demand_local {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Local f) (x y : Cube I)
+  (i : I) (h : ∀ (j : I), j ≠ i → x j = y j) : P.demand x i = P.demand y i
+'Hypercube.Local.demand_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Local.size_mul {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {f : Cube I → Bool}
+  {g : Cube J → Bool} (P : Local f) (Q : Local g) (h : (avg fun x => sign (g x)) = 0) :
+  (P.compose Q).size = P.size * Q.size
+'Hypercube.Local.size_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.four_price : LocalGap.four_local.size = 11 / 4
+'Hypercube.LocalGap.four_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.cheap_gate {T M : Type} [Fintype T] [DecidableEq T] [Fintype M] [DecidableEq M]
+  (hm : Fintype.card M = 7 * Fintype.card T) : (LocalGap.gate_local T M).size = LocalGap.cheap T
+'Hypercube.LocalGap.cheap_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.powered {I Ω : Type} [Fintype I] [DecidableEq I] [Fintype Ω] {f : Cube I → Bool} {v : ℚ}
+  (B : Opposite f v Ω) (Q : Local f) (hb : (avg fun x => sign (f x)) = 0) (h : ℕ) :
+  (avg fun x => sign (LocalGap.stages f h x)) = 0 ∧ SCLower (LocalGap.stages f h) (v ^ h) ∧ ∃ L, L.size = Q.size ^ h
+'Hypercube.LocalGap.powered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.family (h : ℕ) : ∃ f, Hypercube.Balanced f ∧ SCLower f ((3411968 / 5) ^ h) ∧ ∃ L, L.size = 678912 ^ h
+'Hypercube.LocalGap.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.unbounded (K : ℚ) :
+  ∃ n f L, Hypercube.Balanced f ∧ 0 < L.size ∧ ∀ (P : Cover f), K * L.size < scCost P
+'Hypercube.LocalGap.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.uniform_split {I : Type} [Fintype I] [DecidableEq I] (S : Finset I) (A B : Cube I → ℝ)
+  (ha : ∀ (x y : Cube I), (∀ i ∈ S, x i = y i) → A x = A y) (hb : ∀ (x y : Cube I), (∀ i ∉ S, x i = y i) → B x = B y) :
+  (uniformMean fun x => A x * B x) = uniformMean A * uniformMean B
+'Hypercube.uniform_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.local_indep {I : Type} [Fintype I] [DecidableEq I] {p : Cube I → Finset I → ℝ}
+  (hp : ∀ (x y : Cube I) (S : Finset I), (∀ i ∈ S, x i = y i) → p x S = p y S) : LocalIndep p
+'Hypercube.local_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Local.toSet {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (L : Local f) : LocalSet f
+'Hypercube.Local.toSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Local.upper {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (L : Local f) : ell f ≤ ↑L.size
+'Hypercube.Local.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Balanced.ell_lower {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (hb : Hypercube.Balanced f) :
+  1 ≤ ell f
+'Hypercube.Balanced.ell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.SCLower.lower {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {v : ℚ} (h : SCLower f v) : ↑v ≤ sc f
+'Hypercube.SCLower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.sc_upper {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) : sc f ≤ ↑(scCost P)
+'Hypercube.sc_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.ratio_at (h : ℕ) :
+  ∃ f, Hypercube.Balanced f ∧ 1 ≤ ell f ∧ ell f ≤ 678912 ^ h ∧ (3411968 / 5) ^ h ≤ sc f ∧ (196 / 195) ^ h ≤ sc f / ell f
+'Hypercube.LocalGap.ratio_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.LocalGap.ratio (K : ℝ) : ∃ n f, Hypercube.Balanced f ∧ 1 ≤ ell f ∧ K < sc f / ell f
+'Hypercube.LocalGap.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Dilute.restrict_ok {I : Type} (b : Bool) (t : Hypercube.Tree (Bool ⊕ I) Bool) (x : Cube I) :
+  (Dilute.restrict b t).eval x = t.eval (Dilute.add true b x) ∧
+    (Dilute.restrict b t).queries x ≤ t.queries (Dilute.add true b x)
+'Hypercube.Dilute.restrict_ok' depends on axioms: [propext]
+Hypercube.Dilute.partition_low {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {v : ℚ} (h : SCLower f v) :
+  SCLower (Dilute.step f) (v / 2)
+'Hypercube.Dilute.partition_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Dilute.query_low {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} {v : ℚ} (h : ALower f v) :
+  ALower (Dilute.step f) (v / 2)
+'Hypercube.Dilute.query_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Dilute.cut_price {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : VariableCut f) :
+  (Dilute.liftCut P).size = (3 + P.size) / 2
+'Hypercube.Dilute.cut_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Dilute.local_price {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (L : Local f) :
+  (Dilute.liftLocal L).size = (3 + L.size) / 2
+'Hypercube.Dilute.local_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Dilute.keep_four {v d : ℚ} {kind : Bool} (h : Dilute.Gap kind v d) (hd : 1 ≤ d) {K : ℚ} (hk : 0 ≤ K)
+  (hv : 2 * K * d < v) : ∃ w, K < w ∧ Dilute.Gap kind w 4
+'Hypercube.Dilute.keep_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Dilute.no_query_bound (K : ℝ) : ∃ n f a, Hypercube.Balanced f ∧ sc f ≤ 4 ∧ IsA f a ∧ K < ↑a
+'Hypercube.Dilute.no_query_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Dilute.no_partition_bound (K : ℝ) : ∃ n f, Hypercube.Balanced f ∧ ell f ≤ 4 ∧ K < sc f
+'Hypercube.Dilute.no_partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.fair {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) (i : I) (b : Bool) :
+  avg (Spread.bit P i) = 2 * avg (Spread.against P i b)
+'Hypercube.Spread.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.many {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) (y : Cube I) :
+  2 * (1 - 1 / 2 ^ width (P.atInput y)) ≤ ∑ i ∈ fixed (P.atInput y), avg (Spread.bit P i)
+'Hypercube.Spread.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.frequent {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) (y : Cube I)
+  (hp : 0 < width (P.atInput y)) :
+  ∃ i ∈ fixed (P.atInput y), 1 ≤ Spread.price (width (P.atInput y)) * avg (Spread.bit P i)
+'Hypercube.Spread.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.upper {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) (r : Face I) :
+  Optimum.value f r ≤ Spread.budget P Spread.charge r
+'Hypercube.Spread.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.charge_bound (j : ℕ) : Spread.charge j ≤ ↑j * (↑j + 1) / 4 + 2 - (↑j + 2) / 2 ^ j
+'Hypercube.Spread.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.quadratic {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) :
+  Optimum.value f blank ≤
+    avg fun x =>
+      have w := ↑(width (P.atInput x));
+      w * (w + 1) / 4 + 2
+'Hypercube.Spread.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.prune {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) (r : Face I) (d : ℕ) :
+  ∃ t, Spread.risk f (Spread.penalty d) r t ≤ Spread.budget P (Spread.linearFee d) r
+'Hypercube.Spread.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.one_tree {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) (n : ℕ)
+  (hn : 0 < n) : ∃ t, cost t + ↑n ^ 2 * err f t ≤ ↑n * scCost P / 2 ∧ 2 * ↑n * err f t ≤ scCost P
+'Hypercube.Spread.one_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.envelope (n : ℕ) (hn : 0 < n) (S η : ℝ) (hη : 0 < η) :
+  ↑(Spread.price n) * (S - 2 * ↑n * η) ≤ S ^ 2 / (16 * η) + 2 * η
+'Hypercube.Spread.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.approx {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) (η : ℝ) (hη : 0 < η) :
+  ∃ q t u,
+    0 ≤ q ∧
+      q ≤ 1 ∧
+        q * ↑(err f t) + (1 - q) * ↑(err f u) ≤ η ∧
+          q * ↑(cost t) + (1 - q) * ↑(cost u) ≤ ↑(scCost P) ^ 2 / (16 * η) + 2 * η
+'Hypercube.Spread.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.noisy {I : Type} [Fintype I] [DecidableEq I] {g : Cube I → Bool} (f : Cube I → Bool) (P : Cover g)
+  (η : ℝ) (hη : 0 < η) :
+  ∃ q t u,
+    0 ≤ q ∧
+      q ≤ 1 ∧
+        q * ↑(err f t) + (1 - q) * ↑(err f u) ≤ ↑(Spread.disagreement f g) + η ∧
+          q * ↑(cost t) + (1 - q) * ↑(cost u) ≤ ↑(scCost P) ^ 2 / (16 * η) + 2 * η
+'Hypercube.Spread.noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.witness_width {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) {η A : ℝ}
+  (hη : 0 < η)
+  (bound :
+    ∀ (q : ℝ) (t u : Hypercube.Tree I Bool),
+      0 ≤ q → q ≤ 1 → q * ↑(err f t) + (1 - q) * ↑(err f u) ≤ η → A ≤ q * ↑(cost t) + (1 - q) * ↑(cost u)) :
+  16 * η * (A - 2 * η) ≤ ↑(scCost P) ^ 2
+'Hypercube.Spread.witness_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Soft.compose {I J X Y Z : Type} [Fintype I] [DecidableEq I] [DecidableEq J] [Fintype X] [Nonempty X]
+  [Fintype Y] [Nonempty Y] [Fintype Z] [DecidableEq Y] [DecidableEq Z] {a b : ℚ} {f : (I → Y) → Z} {g : (J → X) → Y}
+  (A : Soft I Y Z f a) (B : Soft J X Y g b) : Soft (I × J) X Z (compW f g) (a * b)
+'Hypercube.Soft.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Soft.harmonic {I X Y : Type} [Fintype I] [DecidableEq I] [Fintype X] [Nonempty X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] {a : ℚ} {f : (I → X) → Y} (A : Soft I X Y f a) (F : Y → ℚ) (r : I → Option X) :
+  (A.report r).E (Soft.replace F) = Veil.cond r fun x => F (f x)
+'Hypercube.Soft.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Soft.uniform {I X Y : Type} [Fintype I] [DecidableEq I] [Fintype X] [Nonempty X] [DecidableEq X] [Fintype Y]
+  [DecidableEq Y] {a : ℚ} {f : (I → X) → Y} (A : Soft I X Y f a) (F : Y → ℚ) : (avg fun x => F (f x)) = avg F
+'Hypercube.Soft.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Soft.certificate {I J Y : Type} [Fintype I] [DecidableEq I] [DecidableEq J] [Fintype Y] [DecidableEq Y]
+  {a : ℚ} [Fintype J] [Nonempty J] {g : (I → Cube J) → Y} (B : Soft I (Cube J) Y g a) (π : Y → Bool)
+  (hπ : (avg fun y => sign (π y)) = 0) : Certificate (ReadWord.function g π) a
+'Hypercube.Soft.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Veil.verify_last {I X Y : Type} [Fintype I] [DecidableEq I] [Fintype X] [Nonempty X] [DecidableEq X]
+  {f : (I → X) → Y} (P : VariableCut f) (p : (I → Option X) → ℚ) (a : ℚ) (hn : 0 ≤ a)
+  (hp : ∀ (v : I → Option X), 0 ≤ p v)
+  (hd : ∀ (v : I → Option X) (x : I → X), Veil.left P v (Veil.view v x) = ∅ → 1 ≤ p v)
+  (hs : ∀ (v : I → Option X) (i : I), v i = none → (avg fun x => p (Function.update v i (some x))) ≤ p v + a)
+  (r : I → Option X) : Veil.cond r (Veil.short P r) ≤ p r + a
+'Hypercube.Veil.verify_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.mark_hard {I Y Z : Type} [DecidableEq I] [Fintype Y] [Fintype Z] [DecidableEq Y] {f : (I → Y) → Z}
+  {a : ℚ} (P : VariableCut f) (A : Flow I Y Z f a) (m : Renew.Marked P A) (r : I → Option Y) (x : I → Y)
+  (h : Veil.left P r (Veil.view r x) = ∅) : 1 ≤ A.p r
+'Hypercube.Renew.mark_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.guarded {I H T Y Z : Type} [Fintype I] [DecidableEq I] [DecidableEq H] [AddCommGroup T] [Fintype T]
+  [AddCommGroup Z] [Fintype Z] {f : (I → H) → Y} (P : VariableCut f) (C : Renew.Code I T Z) :
+  Renew.Guard P (Renew.output P C)
+'Hypercube.Renew.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.reach {G : Type} [AddCommGroup G] {q u k : ℕ} (h : k + q ≤ u + 1) {z w : Cube (Fin q)} (hne : z ≠ w)
+  (y : Renew.V G k) : ∃ v, (Renew.slide h z) v - (Renew.slide h w) v = y
+'Hypercube.Renew.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.makeCode {I G : Type} [AddCommGroup G] {q u k : ℕ} (h : k + q ≤ u + 1) (e : k ≤ u)
+  (z : I ↪ Cube (Fin q)) : Renew.Code I (Renew.V G u) (Renew.V G u × Renew.V G k)
+'Hypercube.Renew.makeCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.bound {I H T Y Z : Type} [Fintype I] [DecidableEq I] [Fintype H] [DecidableEq H] [Nonempty H]
+  [Fintype T] [Nonempty T] [Fintype Y] [DecidableEq Y] [Fintype Z] {f : (I → H) → Y} (P : VariableCut f) {a : ℚ}
+  (A : Soft I H Y f a) (hd : ∀ (r : I → Option H) (x : I → H), Veil.left P r (Veil.view r x) = ∅ → 1 ≤ A.p r)
+  {g : Renew.Args I H T → Z} (hg : Renew.Guard P g) (r : Renew.Obs I H T) : (Renew.event P hg).rate r ≤ Renew.score A r
+'Hypercube.Renew.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.cert {I H T Y Z : Type} [Fintype I] [DecidableEq I] [Fintype H] [Nonempty H] [DecidableEq H]
+  [AddCommGroup T] [Fintype T] [AddCommGroup Z] [Fintype Z] [DecidableEq Z] {f : (I → H) → Y} (P : VariableCut f)
+  (C : Renew.Code I T Z) [Fintype Y] [DecidableEq Y] {a : ℚ} (A : Flow I H Y f a) (h : Renew.Marked P A) :
+  Soft (I ⊕ Bool) (H × T) Z (Renew.output P C) a
+'Hypercube.Renew.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.uniform {I H T Y Z : Type} [Fintype I] [DecidableEq I] [Fintype H] [DecidableEq H] [AddCommGroup T]
+  [Fintype T] [AddCommGroup Z] [Fintype Z] {f : (I → H) → Y} (P : VariableCut f) (C : Renew.Code I T Z) :
+  UniformWord (Renew.partition P C)
+'Hypercube.Renew.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.pg {I H T Y Z : Type} [Fintype I] [DecidableEq I] [Fintype H] [Nonempty H] [AddCommGroup T] [Fintype T]
+  [AddCommGroup Z] {f : (I → H) → Y} (P : VariableCut f) (C : Renew.Code I T Z) (t : ℚ) :
+  pgf (Renew.partition P C) t = pgf P t * t ^ 2
+'Hypercube.Renew.pg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.scale_high (l : ℕ) : Renew.scale l ≤ Renew.F l * Renew.s ^ Renew.tri l
+'Hypercube.Renew.scale_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.regular_step {J X : Type} [Fintype J] [DecidableEq J] [Fintype X] [Nonempty X] {k : ℕ}
+  {f : (J → X) → Word.W (k + 1)} (P : VariableCut f) {L : ℚ} (d : ℕ) (hL : 1 ≤ L) (hu : UniformWord P)
+  (h : Renew.Ready P L (d + 1) (Renew.tax (d + 1))) :
+  Renew.Ready (Seven.regular P) (Renew.s * L) d (3 / 4 * Renew.tax d)
+'Hypercube.Renew.regular_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.merge {I J X H T Y Z : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Fintype X]
+  [Nonempty X] [Fintype H] [Nonempty H] [DecidableEq H] [AddCommGroup T] [Fintype T] [DecidableEq T] [AddCommGroup Z]
+  {f : (I → H) → Y} (P : VariableCut f) (C : Renew.Code I T Z) {g : (J → X) → H × T} (B : VariableCut g) {L U : ℚ}
+  {b d : ℕ} (h : UniformWord B) (hL : 1 ≤ L) (hU : 1 ≤ U) (hb : 1 ≤ b)
+  (hr : Renew.Ready (Renew.ordinary P B) L d (3 / 4 * Renew.tax d)) (hx : Renew.Ready B U (d + b) (Renew.tax (d + b))) :
+  Renew.Ready (Renew.added P C B) (Renew.extend L U b) d (Renew.tax d)
+'Hypercube.Renew.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.crown (b k : ℕ) : Renew.Crown (k + b) k b
+'Hypercube.Renew.crown' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.boost {n h : ℕ} {L : ℚ} {b : ℕ} (hb : 1 ≤ b) (A : Renew.Stack (Word.W (Renew.len b)) n h L) :
+  Renew.Stack (Word.W (Renew.len (b + 1))) ((7 ^ b + 2) * n) (b + h) (Renew.extend (Renew.s ^ b * L) L b)
+'Hypercube.Renew.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.finalWord (l t : ℕ) (ht : t ≤ l) :
+  Renew.Stack (Word.W (Renew.len (l + 1) - t - 1 + 1)) (Renew.leafCount l t) (t + Renew.tri l) (Renew.large l t)
+'Hypercube.Renew.finalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.equal (l t d : ℕ) (ht : t ≤ l) :
+  ∃ f g,
+    Nonempty (Certificate f ((2 / 11) ^ (t + Renew.tri l))) ∧
+      Hypercube.Balanced g ∧ Nonempty (Partition g (Renew.width l t d)) ∧ gap f g ≤ Renew.tax d
+'Hypercube.Renew.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.hard (l t d : ℕ) (ht : t ≤ l) :
+  ∃ g,
+    Hypercube.Balanced g ∧
+      Nonempty (Partition g (Renew.width l t d)) ∧
+        coinBound g ((11 / 2) ^ (t + Renew.tri l)) (1 - 2 * Renew.tax d) ∧
+          ∀ (a : Hypercube.Tree (Fin (Renew.input l t)) Bool),
+            (11 / 2) ^ (t + Renew.tri l) * (1 - 2 * Renew.tax d - 2 * err g a) ≤ cost a
+'Hypercube.Renew.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.square (l t d : ℕ) : Renew.input l t ≤ Renew.width l t d ^ 2
+'Hypercube.Renew.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Renew.limiting (h d : ℕ) :
+  ∃ n w g,
+    9 * 7 ^ h + 1 ≤ ↑n ∧
+      ↑n ≤ 55 * 7 ^ h ∧
+        9 * Renew.s ^ h + 1 ≤ ↑w ∧
+          ↑w ≤ Renew.C d * Renew.s ^ h ∧
+            n ≤ w ^ 2 ∧
+              Hypercube.Balanced g ∧
+                Nonempty (Partition g w) ∧
+                  coinBound g ((11 / 2) ^ h) (1 - 2 * Renew.tax d) ∧
+                    (∀ (t : Hypercube.Tree (Fin n) Bool), (11 / 2) ^ h * (1 - 2 * Renew.tax d - 2 * err g t) ≤ cost t) ∧
+                      ∀ (t : RandomTree (Fin n)), (11 / 2) ^ h * (1 - 2 * Renew.tax d - 2 * t.err g) ≤ t.cost
+'Hypercube.Renew.limiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Spread.quadratic_sharp {I : Type} [Fintype I] [DecidableEq I] {f : Cube I → Bool} (P : Cover f) :
+  (Optimum.value f blank ≤ avg fun x => Spread.charge (width (P.atInput x))) ∧
+    (avg fun x => Spread.charge (width (P.atInput x))) ≤
+      avg fun x =>
+        have j := width (P.atInput x);
+        ↑j * (↑j + 1) / 4 + 2 - (↑j + 2) / 2 ^ j
+'Hypercube.Spread.quadratic_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

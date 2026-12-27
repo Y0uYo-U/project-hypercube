@@ -1,0 +1,4 @@
+PASS t=2, 32 rational price/noise combinations
+PASS t=3, 29 rational price/noise combinations
+PASS t=4, 27 rational price/noise combinations
+PASS t=5, 27 rational price/noise combinations

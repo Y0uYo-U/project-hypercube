@@ -1,0 +1,20 @@
+Project Hypercube
+Software version 0.1.0
+Maintainer: Harry
+
+This local distribution stages the Apache License, Version 2.0 for the
+project software and accompanying documentation. Public distribution
+is subject to confirmation of rights. No grant is asserted for material
+the project is not entitled to license. Third-party works, external
+papers, and separately downloaded dependencies retain their own terms.
+
+AI systems contributed to the mathematics, code, tests, and writing.
+See docs/AI.md and docs/PRIOR_WORK.md for scope and attribution.
+
+Build dependencies (downloaded separately)
+Lean 4.24.0, Mathlib, aesop, batteries, importGraph, LeanSearchClient,
+plausible, proofwidgets and Qq use Apache-2.0 for their main projects.
+The Lean CLI package (Cli) uses MIT. See the upstream distributions for
+their full notices, including additional components of the toolchain.
+Dependency revisions are recorded in library/DEPENDENCIES.json and
+six/DEPENDENCIES.json.

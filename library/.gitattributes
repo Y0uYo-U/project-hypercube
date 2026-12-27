@@ -1,0 +1,8 @@
+* -text
+*.lean diff
+*.md diff
+*.txt diff
+*.toml diff
+*.py diff
+*.ps1 diff
+*.c diff

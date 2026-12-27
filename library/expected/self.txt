@@ -1,0 +1,14 @@
+support=[1, 2, 4] a=19/8 penalty-opt=35/16 R=11/4 d=2 tie=True fail=tie
+support=[0, 1, 2, 4] a=9/4 penalty-opt=17/8 R=5/2 d=2 tie=True fail=tie
+support=[3, 4] a=9/4 penalty-opt=17/8 R=5/2 d=2 tie=True fail=tie
+support=[0, 3, 4] a=17/8 penalty-opt=33/16 R=9/4 d=2 tie=True fail=tie
+support=[1, 2, 3, 4] a=9/4 penalty-opt=17/8 R=5/2 d=2 tie=True fail=tie
+support=[0, 2, 3, 4, 5] a=17/8 penalty-opt=33/16 R=9/4 d=2 tie=True fail=tie
+support=[0, 3, 5, 6] a=5/2 penalty-opt=9/4 R=3 d=3 tie=False fail=batch
+support=[0, 1, 3, 5, 6] a=19/8 penalty-opt=35/16 R=11/4 d=2 tie=True fail=tie
+support=[1, 2, 3, 4, 5, 6] a=9/4 penalty-opt=17/8 R=5/2 d=2 tie=True fail=tie
+PASS all 222 four-bit NPN classes {'C': 213, 'tie': 8, 'batch': 1}
+PASS all 256 functions on three bits including dummy coordinates
+Outside three tests on 5 bits [11, 12, 13, 25, 28, 29] a=9/4 R=5/2 d=2 tie=False penalty-opt=17/8
+Outside three tests on 5 bits [7, 11, 18, 30] a=5/2 R=3 d=2 tie=False penalty-opt=9/4
+Outside three tests on 5 bits [2, 3, 4, 9, 10, 11, 12, 13] a=9/4 R=5/2 d=1 tie=False penalty-opt=17/8

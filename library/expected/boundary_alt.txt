@@ -1,0 +1,23 @@
+PASS Burnside 616126 classes, 20 disjoint exceptional orbits of total size 76800
+Precision control 97000000 ordinary 35/16, with abandonment 131/64
+01ae0000 stable 7680 9/4 17/8 5/2 37/30
+066f0000 border 960 5/2 9/4 3 2
+067b0000 stable 7680 5/2 9/4 3 41/30
+06900000 border 480 5/2 9/4 3 2
+06960000 stable 1920 5/2 9/4 3 41/30
+06b10000 stable 7680 5/2 9/4 3 41/30
+06f00000 border 960 9/4 17/8 5/2 2
+06f60000 stable 1920 9/4 17/8 5/2 37/30
+07f20000 stable 7680 9/4 17/8 5/2 37/30
+07fb0000 stable 7680 9/4 17/8 5/2 37/30
+0ff60000 border 960 9/4 17/8 5/2 2
+169e0000 border 3840 5/2 9/4 3 2
+178e0000 border 1920 5/2 9/4 3 2
+179a0000 stable 7680 5/2 9/4 3 41/30
+1be40000 border 1920 5/2 9/4 3 2
+1bed0000 stable 7680 5/2 9/4 3 41/30
+3cd70000 stable 1920 5/2 9/4 3 41/30
+6ff90000 border 480 5/2 9/4 3 2
+ff060069 stable 1920 13/4 25/8 7/2 37/30
+ff290016 stable 3840 13/4 25/8 7/2 37/30
+PASS 12 stable and 8 border, raw counts 65280 11520

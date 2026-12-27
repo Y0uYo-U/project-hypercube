@@ -1,0 +1,11 @@
+PASS seven supports, all signed intersections, 14 large cells and 16 singletons
+singletons 0000000 0001011 0010110 0011101 0100111 0101100 0110001 0111010 1000101 1001110 1010011 1011000 1100010 1101001 1110100 1111111
+s 35/8 alpha 1.15505153568830
+PASS all 2187 states and 5103 splits, exact 11/2, abstention net 0
+minimum conditional probability of waste [((2, Fraction(1, 4)), 84), ((3, Fraction(0, 1)), 56), ((3, Fraction(1, 8)), 168), ((3, Fraction(1, 4)), 56)]
+PASS reconstructed 2187 base-32 digits of SevenTable.lean
+Exact residual minus analytic lower bound: [(Fraction(0, 1), 2131), (Fraction(1, 8), 56)]
+PASS endpoint graph: 1557 reachable restrictions, 112 edges, connected
+PASS singleton indicator optimum 21/4, every Boolean coloring saves >= 1/64
+PASS 16384 head/status vectors, 10654 full preimages, width <= 67 units
+PASS rational exponential-moment constants and budget recursion

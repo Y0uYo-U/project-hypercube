@@ -1,0 +1,15 @@
+Hypercube.Six.table (a b c d e f : Option Bool) : Six.Test (Six.six a b c d e f)
+'Hypercube.Six.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.tight : Tight Six.gate (13 / 4) 3
+'Hypercube.Six.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.exact_powers (h : ℕ) :
+  Balanced (power Six.gate h) ∧
+    Nonempty (Partition (power Six.gate h) (3 ^ h)) ∧
+      MinWidth (power Six.gate h) (3 ^ h) ∧
+        IsSC (power Six.gate h) ↑(3 ^ h) ∧
+          IsA (power Six.gate h) ((13 / 4) ^ h) ∧
+            ∀ (t : Hypercube.Tree (Fin (Fintype.card Six.I ^ h)) Bool),
+              (13 / 4) ^ h * (1 - 2 * err (power Six.gate h) t) ≤ cost t
+'Hypercube.Six.exact_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Six.ratio (K : ℚ) : ∃ n f a sc, Balanced f ∧ IsA f a ∧ IsSC f sc ∧ 0 < sc ∧ K * sc < a
+'Hypercube.Six.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

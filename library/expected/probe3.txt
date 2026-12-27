@@ -1,0 +1,2 @@
+PASS t=3 L=8 actual bit probes, 13722888 states, 13666122 nonterminal
+Known selector 28448/1024. Unseen selector 29472/1024.

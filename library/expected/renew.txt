@@ -1,0 +1,6 @@
+PASS rank for every nonzero 3b-bit difference at b=1..6, 299586 differences
+PASS 4 branches, 324 partial states with masks, 756 moves, 24 unmasked tight inequalities for short cells
+PASS two evaluators and changes off the selected cell, n = 4 heights 0..5, 54 cases. h = 5 has 1728 words
+PASS 7 branches, 8748 partial states with masks, 29160 moves, 364 unmasked tight inequalities for short cells
+PASS two evaluators and changes off the selected cell, n = 7 heights 0..5, 54 cases. h = 5 has 22491 words
+PASS branching moment constants, spill and cap recurrences through h = 240
