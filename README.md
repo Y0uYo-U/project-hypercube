@@ -41,5 +41,8 @@ Here $D$ is the common width of the exhibited partition. The first two rows conc
 
 Harry initiated and organized this project and maintains the repository. AI systems contributed substantially to discovery, proofs, implementation and review. Independent human mathematical review is pending. No priority claim is made. The manuscripts and the separate unresolved extension are outside this repository.
 
+## License
 
-Software 0.1.0 · [Apache-2.0 text](LICENSE) · [Scope and dependency notices](NOTICE)
+The code, tests, documentation (including STORY) and illustrations in this repository are available under the [Apache License 2.0](LICENSE) to the extent we have rights to license them. Third-party materials retain their own terms. See [NOTICE](NOTICE) for attribution and scope.
+
+Software version 0.1.0

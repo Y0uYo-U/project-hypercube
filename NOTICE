@@ -2,11 +2,12 @@ Project Hypercube
 Software version 0.1.0
 Maintainer: Harry
 
-This local distribution stages the Apache License, Version 2.0 for the
-project software and accompanying documentation. Public distribution
-is subject to confirmation of rights. No grant is asserted for material
-the project is not entitled to license. Third-party works, external
-papers, and separately downloaded dependencies retain their own terms.
+Project materials in this repository are distributed under the Apache
+License, Version 2.0 (see LICENSE). This includes the software, tests,
+documentation, illustrations and docs/STORY.md, to the extent that
+the project can license them. Third-party materials and dependencies
+retain their respective terms. Separate manuscripts and internal
+research records outside this repository are not part of this release.
 
 AI systems contributed to the mathematics, code, tests, and writing.
 See docs/AI.md and docs/PRIOR_WORK.md for scope and attribution.
